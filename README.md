@@ -115,7 +115,7 @@ else for it to go. Use **Remove key** in Settings to delete it.
 
 1. **0:00–0:15 — the problem:** “I kept seeing new Solana tokens and had no fast way to tell if one was risky, so I built this.”
 2. **0:15–0:45 — paste a token:** open the app, paste the USDC address (example button), press *Check token*.
-3. **0:45–1:20 — walk the score:** point at the score, then one green check (e.g. mint authority renounced) and one explainer line.
+3. **0:45–1:20 — walk the score:** point at the score, then one green check (USDC scores well on liquidity and holder count) and one honest yellow check — USDC's mint/freeze authorities are still active because Circle manages it, which is normal for a regulated stablecoin.
 4. **1:20–1:50 — the honest part:** show the LP-lock note (“v1 doesn't auto-check this yet — here's how I verify it manually”).
 5. **1:50–2:00 — what's next:** “v2 adds automated LP-lock checks. Repo link in the description.”
 
