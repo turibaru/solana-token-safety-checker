@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Solana Token Safety Checker — paste a Solana token address and get a plain-language safety check (holders, mint/freeze authority, LP status, price/volume). Built for Superteam Vietnam Winter Challenge.">
+  <title>Solana Token Safety Checker — DYOR Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>🛡️ Solana Token Safety Checker</h1>
+      <p class="tagline">Paste a Solana token address. Get a plain-language safety check — before you ape in.</p>
+      <p class="muted">DYOR dashboard · Built for Superteam Vietnam Winter Challenge · Not investment advice.</p>
+    </header>
+
+    <section class="card" aria-label="Check a token">
+      <label for="tokenInput"><strong>Token address (mint)</strong></label>
+      <div class="input-row">
+        <input id="tokenInput" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+               placeholder="Paste a Solana mint address, e.g. EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+               aria-describedby="inputHelp">
+        <button id="checkBtn" type="button">Check token</button>
+      </div>
+      <p id="inputHelp" class="muted">A Solana mint address is 32–44 base58 characters (no 0, O, I, or l).</p>
+      <p><button id="exampleBtn" type="button" class="link-btn">Try an example: USDC</button></p>
+      <p id="loading" class="loading" hidden>Checking 4 sources… this usually takes a few seconds.</p>
+      <p id="errorBox" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="card">
+      <button id="toggleSettings" type="button" class="link-btn">Settings ⚙</button>
+      <div id="settingsPanel" hidden>
+        <h2>Solscan API key (optional, free)</h2>
+        <p>
+          Holder data and some checks come from the Solscan Pro API, which needs a
+          free API key. Get one at
+          <a href="https://pro-api.solscan.io" target="_blank" rel="noopener">pro-api.solscan.io</a>
+          (sign up → dashboard → create key). Without a key, the app still works
+          using DexScreener, CoinGecko, and Solana RPC — but holder checks will show “No data”.
+        </p>
+        <label for="apiKeyInput">Solscan API key</label>
+        <div class="input-row">
+          <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Solscan API key">
+          <button id="saveKeyBtn" type="button">Save key</button>
+          <button id="clearKeyBtn" type="button">Remove key</button>
+        </div>
+        <p id="keyState" class="muted"></p>
+        <p class="muted">Your key is stored only in this browser (localStorage). It is sent only to Solscan's own API. This app has no server — there is nowhere else for it to go.</p>
+      </div>
+      <h2>Data sources</h2>
+      <div id="sources" class="sources"></div>
+      <p class="muted">Each check below says which source it used. If a source fails, the check shows “No data” instead of guessing.</p>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="card token-head">
+        <h2 id="tokenName">—</h2>
+        <p><code id="tokenAddr"></code></p>
+        <div class="token-stats">
+          <span>Price: <b id="tokenPrice">—</b></span>
+          <span id="tokenChange"></span>
+          <span id="tokenMcap"></span>
+          <span id="tokenHolders"></span>
+          <span id="tokenSupply"></span>
+        </div>
+        <p id="cacheBadge" class="cache-badge" hidden></p>
+      </div>
+
+      <div class="card score-card">
+        <div class="score-line">
+          <span class="score-label">Safety score</span>
+          <span id="scoreValue" class="score-value">—</span>
+        </div>
+        <p id="scoreBand" class="score-band"></p>
+        <p id="scoreNote" class="muted"></p>
+        <p class="muted"><strong>How to read this:</strong> the score adds up 6 checks (mint authority, freeze authority, top-10 holders, holder count, liquidity, 24h volume). A high score means “fewer red flags found”, not “safe to buy”. Always verify the biggest risks yourself — especially LP-lock status, which no free API checks reliably yet (see below).</p>
+      </div>
+
+      <div id="checks" class="checks"></div>
+
+      <div class="card">
+        <h2>Top holders</h2>
+        <div id="topHolders"></div>
+      </div>
+
+      <div class="card">
+        <h2>Trading pairs (DexScreener)</h2>
+        <div id="markets"></div>
+      </div>
+
+      <div class="card lp-note" id="lpNote"></div>
+
+      <p class="muted disclaimer">Disclaimer: this tool shows on-chain facts and simple heuristics. It is not investment advice and it cannot detect every scam (for example: a team can still dump, a contract can hide risks, or data can be faked). Do your own research before buying anything.</p>
+    </section>
+
+    <footer class="muted footer">
+      <p>Solana Token Safety Checker · v0.1 starter · Data: Solscan, DexScreener, CoinGecko, Solana RPC · Built for Superteam Vietnam Winter Challenge (Race Updates bounty).</p>
+      <p><a href="https://github.com/turibaru/solana-token-safety-checker" target="_blank" rel="noopener">Source on GitHub ↗</a></p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

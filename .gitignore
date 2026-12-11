@@ -1,0 +1,13 @@
+# Secrets — never commit these.
+.env
+*.pem
+*.key
+
+# OS / editor noise.
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies (if a build step is added later).
+node_modules/
