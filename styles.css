@@ -49,7 +49,7 @@ input[type="text"], input[type="password"] {
   border: 1px solid var(--border);
   background: #0b1220;
   color: var(--text);
-  font-size: 0.95rem;
+  font-size: 1rem; /* 16px stops iOS Safari auto-zoom on focus */
   font-family: ui-monospace, monospace;
 }
 
@@ -58,6 +58,7 @@ input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
 .input-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
 button {
+  min-height: 44px; /* comfortable tap target on phones */
   padding: 10px 16px;
   border: none;
   border-radius: 8px;
@@ -163,6 +164,14 @@ th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--bord
 a { color: var(--accent); }
 
 @media (max-width: 560px) {
-  .hero h1 { font-size: 1.35rem; }
+  .container { padding: 12px; }
+  .card { padding: 14px; }
+  .hero h1 { font-size: 1.3rem; }
   .score-value { font-size: 1.6rem; }
+  /* Stack the address field and its button full-width so neither is cramped. */
+  .input-row { flex-direction: column; }
+  .input-row input, .input-row button { width: 100%; }
+  .token-stats { gap: 4px 12px; }
+  table { font-size: 0.85rem; }
+  th, td { padding: 6px 4px; }
 }
