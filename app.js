@@ -542,15 +542,23 @@ function renderAll(address, bundle, { fromCache, cachedAt }) {
   const maxChecked = checks.reduce((s, c) => s + (c.status === "unknown" ? 0 : c.maxPoints), 0);
   const band = scoreBand(earned, maxChecked);
 
-  // Header: token identity.
-  const name = meta?.name || meta?.symbol || "Unknown token";
-  const symbol = meta?.symbol || "";
+  // Header: token identity. Solscan meta is the primary name source, but
+  // it needs an API key — without one, fall back to the name/symbol
+  // DexScreener reports for this mint (matched by address, since the
+  // token can be either side of a pair) instead of "Unknown token".
+  const dexToken =
+    dexPairs?.find((p) => p?.baseToken?.address === address)?.baseToken ||
+    dexPairs?.find((p) => p?.quoteToken?.address === address)?.quoteToken ||
+    dexPairs?.[0]?.baseToken ||
+    null;
+  const name = meta?.name || dexToken?.name || meta?.symbol || dexToken?.symbol || "Unknown token";
+  const symbol = meta?.symbol || dexToken?.symbol || "";
   const price = gecko?.usd ?? dexPairs?.[0]?.priceUsd ?? meta?.price ?? null;
   const priceNum = price != null ? Number(price) : null;
   const change24 = gecko?.usd_24h_change ?? null;
   const mcap = gecko?.usd_market_cap ?? meta?.marketCap ?? null;
 
-  $("tokenName").textContent = name + (symbol ? ` (${symbol})` : "");
+  $("tokenName").textContent = name + (symbol && symbol !== name ? ` (${symbol})` : "");
   $("tokenAddr").textContent = address;
   $("tokenPrice").textContent = priceNum !== null ? "$" + priceNum.toPrecision(6) : "—";
   $("tokenChange").textContent = change24 !== null
