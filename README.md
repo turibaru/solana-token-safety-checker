@@ -5,8 +5,8 @@
 > LP status, price/volume. Built for the **Superteam Vietnam Winter
 > Challenge** (Race Updates bounty).
 
-**Live demo:** open `index.html` (no build step) or deploy the folder to
-GitHub Pages / Vercel / Netlify.
+**Live demo:** https://turibaru.github.io/solana-token-safety-checker/
+(or open `index.html` locally — no build step).
 
 > ⚠️ **Not investment advice.** The tool shows on-chain facts and simple
 > heuristics. A high score means “fewer red flags found”, not “safe to
